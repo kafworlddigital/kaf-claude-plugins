@@ -11,6 +11,14 @@ It works with PowerPoint (.pptx), PDF, Word (.docx), Markdown (.md) and plain te
 
 Everything comes from your file. It does not add facts that are not in it, and it tells you if the file has little readable text (for example a deck made of pictures).
 
+## Install
+
+```
+claude plugin install deck-to-phone-trainer --marketplace kafworlddigital/kaf-claude-plugins
+```
+
+(Needs Claude Code v2.1.292 or later. On older versions run `claude plugin marketplace add kafworlddigital/kaf-claude-plugins` and then `claude plugin install deck-to-phone-trainer@kaf-world-digital-plugins`.)
+
 ## How to use it
 
 In Claude Code, in the folder with your file:
@@ -43,7 +51,7 @@ Your file is read on your computer and sent to Claude as part of your normal Cla
 
 ## Tests
 
-The `evals/` folder has three test cases: a real deck with speaker notes, a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them from this folder:
+The `evals/` folder has three test cases: an illustrative deck with speaker notes (a made-up coffee-shop loyalty scheme), a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them from this folder:
 
 ```
 claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)"

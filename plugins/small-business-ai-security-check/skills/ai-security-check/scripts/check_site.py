@@ -6,8 +6,9 @@ What it does (ordinary page requests only, the same a browser makes):
   - looks for API keys and Supabase/Firebase settings in what any visitor can see
   - asks for a few well-known files that should never be public (/.env, /.git/HEAD)
   - notes JavaScript source maps, which expose your original source code
-What it never does: log in, submit forms, guess passwords, scan ports, crawl other
-sites, or send unusual payloads.
+What it never does: log in, submit forms, guess passwords, scan ports, request any
+other site (redirects and source maps on other hosts are not followed), or send
+unusual payloads.
 
 Usage: check_site.py <https://your-site> --i-own-this-site [--json]
 Part of the small-business-ai-security-check plugin by KAF World Digital Ltd (MIT licence).
@@ -33,10 +34,27 @@ SENSITIVE_PATHS = [
 ]
 
 
+ALLOWED_HOST = None
+
+
+class SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    """Follow redirects only within the site being checked."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urllib.parse.urlparse(newurl).hostname != ALLOWED_HOST:
+            raise urllib.error.HTTPError(newurl, code, "redirect to another site not followed", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(SameHostRedirect)
+
+
 def fetch(url):
+    if urllib.parse.urlparse(url).hostname != ALLOWED_HOST:
+        return None, None, "not fetched: different site"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with OPENER.open(req, timeout=20) as r:
             return r.status, r.headers, r.read(MAX_BYTES).decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.headers, ""
@@ -60,6 +78,8 @@ def main():
         sys.stderr.write("Give a full web address such as https://www.example.co.uk\n")
         sys.exit(2)
     host = parsed.hostname
+    global ALLOWED_HOST
+    ALLOWED_HOST = host
     origin = f"{parsed.scheme}://{parsed.netloc}"
 
     findings, seen, notes, checked = [], set(), [], []
@@ -86,7 +106,7 @@ def main():
             scan_text(body, u, findings, seen)
             if re.search(r"//[#@] sourceMappingURL=(?!data:)\S+\.map", body[-500:]):
                 mp = urllib.parse.urljoin(u, re.search(r"sourceMappingURL=(\S+)", body[-500:]).group(1))
-                ms, _, _ = fetch(mp)
+                ms, _, _ = fetch(mp)  # fetch() refuses any other host
                 if ms == 200:
                     findings.append({"severity": "medium", "type": "JavaScript source map is public (shows your original source code to anyone)", "location": mp, "value_masked": ""})
     if len(scripts) > MAX_SCRIPTS:

@@ -32,7 +32,7 @@ Work out which of the five areas apply (ask one short question if it is unclear;
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/scripts/scan_secrets.py" "<folder>" --history
 ```
 
-It only reads files. It checks for AI and cloud keys (Anthropic, OpenAI, Google, AWS, Stripe, GitHub, Slack, Hugging Face and others), Supabase service_role keys (by decoding the token, not by calling Supabase), committed `.env` files and keys left in git history. Explain that a key that was ever committed must be rotated (replaced) even after deletion, because history keeps it.
+It only reads files. It checks for AI and cloud keys (Anthropic, OpenAI, Google, AWS, Stripe, GitHub, Slack, Hugging Face and others), Supabase service_role keys (by decoding the token, not by calling Supabase), committed `.env` files and keys left in git history. The scan skips dependency and cache folders, binary files, files over 2 MB and symbolic links, and reads at most the last 500 commits; put these limits in the report's "Not checked" section. Explain that a key that was ever committed must be rotated (replaced) even after deletion, because history keeps it.
 
 ### Area 2: keys visible on the website
 
@@ -42,7 +42,7 @@ Only after the owner confirms, run:
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/scripts/check_site.py" "<https://their-site>" --i-own-this-site
 ```
 
-It makes ordinary page requests only: the page, up to 30 of its own scripts, and three well-known files that must never be public (`/.env`, `/.git/HEAD`, `/.git/config`). Explain Supabase anon keys and Firebase web config are designed to be public, and that safety then depends on database rules (Area 5).
+It makes ordinary page requests only: the page, up to 30 of its own scripts, and three well-known files that must never be public (`/.env`, `/.git/HEAD`, `/.git/config`). It never requests another site: redirects and source maps on other hosts are not followed. Explain Supabase anon keys and Firebase web config are designed to be public, and that safety then depends on database rules (Area 5).
 
 ### Area 3: customer-facing chatbot (prompt injection)
 

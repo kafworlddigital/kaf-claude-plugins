@@ -12,6 +12,14 @@ Before you contact a company, it helps to know how it buys. This plugin research
 
 Every fact has a numbered link to where it was found. If something is not in public sources, the brief says "Not found in public sources" instead of guessing, and any conclusion it draws is labelled as an inference.
 
+## Install
+
+```
+claude plugin install how-they-buy --marketplace kafworlddigital/kaf-claude-plugins
+```
+
+(Needs Claude Code v2.1.292 or later. On older versions run `claude plugin marketplace add kafworlddigital/kaf-claude-plugins` and then `claude plugin install how-they-buy@kaf-world-digital-plugins`.)
+
 ## How to use it
 
 ```

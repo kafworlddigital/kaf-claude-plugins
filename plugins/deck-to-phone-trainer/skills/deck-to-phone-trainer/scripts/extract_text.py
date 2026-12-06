@@ -78,6 +78,8 @@ def pdf_text(path):
         return "\n".join(pages)
     except ImportError:
         pass
+    except Exception as e:  # pypdf installed but could not parse this file
+        sys.stderr.write(f"pypdf could not read the PDF ({e}); trying pdftotext.\n")
     if shutil.which("pdftotext"):
         res = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True)
         if res.returncode == 0:

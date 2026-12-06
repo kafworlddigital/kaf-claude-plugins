@@ -108,12 +108,17 @@ def main():
         sys.exit(2)
     root = os.path.abspath(args[0])
     findings, seen, files = [], set(), 0
+    skipped_large, skipped_links = 0, 0
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for name in filenames:
             path = os.path.join(dirpath, name)
             try:
-                if os.path.getsize(path) > MAX_BYTES or os.path.islink(path):
+                if os.path.islink(path):
+                    skipped_links += 1
+                    continue
+                if os.path.getsize(path) > MAX_BYTES:
+                    skipped_large += 1
                     continue
                 with open(path, "rb") as f:
                     data = f.read()
@@ -124,7 +129,8 @@ def main():
             files += 1
             scan_text(data.decode("utf-8", "replace"), os.path.relpath(path, root), findings, seen)
 
-    notes = []
+    notes = ["Coverage: skipped folders " + ", ".join(sorted(SKIP_DIRS)) + "; binary files; "
+             f"{skipped_large} file(s) over 2 MB; {skipped_links} symbolic link(s)."]
     env_tracked = tracked_env_files(root)
     if env_tracked:
         for f in env_tracked:

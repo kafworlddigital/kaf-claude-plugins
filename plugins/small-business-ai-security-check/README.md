@@ -17,10 +17,20 @@ This plugin only checks things you own or have the owner's permission to test. I
 The checks are passive:
 
 - The code scan only reads files on your computer.
-- The website check makes the same ordinary requests a browser makes: your page, up to 30 of its own scripts, and three files that should never be public (`/.env`, `/.git/HEAD`, `/.git/config`). It does not log in, fill in forms, guess passwords or scan ports. It will not run until you confirm you own the site.
+- The website check makes the same ordinary requests a browser makes: your page, up to 30 of its own scripts, and three files that should never be public (`/.env`, `/.git/HEAD`, `/.git/config`). It does not log in, fill in forms, guess passwords, scan ports or request any other website. It will not run until you confirm you own the site.
 - For chatbots and database rules, you paste the settings in and Claude reviews them. It gives you test questions to try on your own chatbot; it does not attack a live bot.
 
+The code scan skips dependency folders, files over 2 MB and links, and reads the last 500 versions of your code at most; the report says so.
+
 Any key it finds is shown masked (for example `sk-pro...7v`) and is never used.
+
+## Install
+
+```
+claude plugin install small-business-ai-security-check --marketplace kafworlddigital/kaf-claude-plugins
+```
+
+(Needs Claude Code v2.1.292 or later. On older versions run `claude plugin marketplace add kafworlddigital/kaf-claude-plugins` and then `claude plugin install small-business-ai-security-check@kaf-world-digital-plugins`.)
 
 ## How to use it
 
