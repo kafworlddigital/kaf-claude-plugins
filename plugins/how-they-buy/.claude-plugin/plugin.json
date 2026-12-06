@@ -1,0 +1,19 @@
+{
+  "name": "how-they-buy",
+  "displayName": "How They Buy",
+  "version": "0.1.0",
+  "description": "Researches a target company's buying process from public web sources and writes a one-page brief with sources.",
+  "author": {
+    "name": "KAF World Digital Ltd",
+    "url": "https://www.kafworlddigital.com"
+  },
+  "homepage": "https://www.kafworlddigital.com",
+  "repository": "https://github.com/kafworlddigital/kaf-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "sales",
+    "research",
+    "procurement",
+    "b2b"
+  ]
+}

@@ -1,0 +1,54 @@
+# Deck to Phone Trainer
+
+Give it a slide deck or document. It gives you back:
+
+- a lesson you can read in about 5 minutes on your phone,
+- 8 to 15 flashcards,
+- a 5-question quiz with the answers explained,
+- one web page with all three that works on a phone without an internet connection (send it to yourself by email or AirDrop).
+
+It works with PowerPoint (.pptx), PDF, Word (.docx), Markdown (.md) and plain text files. It uses speaker notes too, which is often where the real explanation sits.
+
+Everything comes from your file. It does not add facts that are not in it, and it tells you if the file has little readable text (for example a deck made of pictures).
+
+## How to use it
+
+In Claude Code, in the folder with your file:
+
+```
+/deck-to-phone-trainer:phone-lesson sales-deck.pptx
+```
+
+Or just ask: "Help me learn sales-deck.pptx before Monday."
+
+You get three files next to the original:
+
+| File | What it is |
+| --- | --- |
+| `sales-deck-lesson.md` | The lesson, flashcards and quiz as text |
+| `sales-deck-cards.json` | The same cards and quiz as data |
+| `sales-deck-phone.html` | The phone page: Lesson, Cards (tap to turn over) and Quiz tabs |
+
+## What it needs
+
+- Claude Code
+- Python 3 (already on most Macs and Linux machines). No extra packages for .pptx, .docx or .md.
+- For PDFs: the `pypdf` Python package or the `pdftotext` command. If neither is installed, Claude reads the PDF directly instead.
+
+Older `.ppt` and `.doc` files are not supported. Save them as `.pptx` or `.docx` first.
+
+## Privacy
+
+Your file is read on your computer and sent to Claude as part of your normal Claude Code session. The plugin does not send it anywhere else.
+
+## Tests
+
+The `evals/` folder has three test cases: a real deck with speaker notes, a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them from this folder:
+
+```
+claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)"
+```
+
+## Licence
+
+MIT. Copyright 2026 KAF World Digital Ltd.

@@ -1,0 +1,20 @@
+{
+  "name": "small-business-ai-security-check",
+  "displayName": "Small Business AI Security Check",
+  "version": "0.1.0",
+  "description": "A guided checklist and local scanner for a small business's own AI use, with a plain-English report and fix list. Checks only assets the user owns.",
+  "author": {
+    "name": "KAF World Digital Ltd",
+    "url": "https://www.kafworlddigital.com"
+  },
+  "homepage": "https://www.kafworlddigital.com",
+  "repository": "https://github.com/kafworlddigital/kaf-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "small-business",
+    "ai",
+    "secrets",
+    "checklist"
+  ]
+}

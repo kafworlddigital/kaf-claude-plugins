@@ -1,0 +1,25 @@
+{
+  "name": "kaf-world-digital-plugins",
+  "description": "Claude Code plugins from KAF World Digital Ltd, a London software and AI studio.",
+  "owner": {
+    "name": "KAF World Digital Ltd",
+    "url": "https://www.kafworlddigital.com"
+  },
+  "plugins": [
+    {
+      "name": "deck-to-phone-trainer",
+      "source": "./plugins/deck-to-phone-trainer",
+      "description": "Turns a slide deck or document (pptx, pdf, docx, md) into a 5-minute phone lesson plus flashcards and a quiz."
+    },
+    {
+      "name": "how-they-buy",
+      "source": "./plugins/how-they-buy",
+      "description": "Researches how a target company buys, using public web sources only, and writes a one-page brief with sources."
+    },
+    {
+      "name": "small-business-ai-security-check",
+      "source": "./plugins/small-business-ai-security-check",
+      "description": "A guided check of a small business's own AI use: leaked keys, chatbot prompt injection, data sharing and app access rules."
+    }
+  ]
+}
