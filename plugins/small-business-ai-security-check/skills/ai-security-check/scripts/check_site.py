@@ -40,7 +40,11 @@ DEFAULT_PORTS = {"http": 80, "https": 443}
 
 
 def same_site(url):
-    """True only for the site being checked: same host, same port, and no drop from https to http."""
+    """True only for the site being checked: same host and port, never https to http.
+
+    One deliberate exception: a site given as http:// on the default port may be
+    followed to https:// on the default port, which is the normal secure redirect.
+    """
     u = urllib.parse.urlparse(url)
     if u.hostname != ALLOWED_HOST or u.scheme not in DEFAULT_PORTS:
         return False
