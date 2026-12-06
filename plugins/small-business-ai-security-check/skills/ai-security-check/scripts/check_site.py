@@ -35,13 +35,31 @@ SENSITIVE_PATHS = [
 
 
 ALLOWED_HOST = None
+ALLOWED_SCHEME = "https"
+DEFAULT_PORTS = {"http": 80, "https": 443}
+
+
+def same_site(url):
+    """True only for the site being checked: same host, same port, and no drop from https to http."""
+    u = urllib.parse.urlparse(url)
+    if u.hostname != ALLOWED_HOST or u.scheme not in DEFAULT_PORTS:
+        return False
+    if ALLOWED_SCHEME == "https" and u.scheme != "https":
+        return False
+    port = u.port or DEFAULT_PORTS[u.scheme]
+    if ALLOWED_PORT:
+        return port == ALLOWED_PORT
+    return port == DEFAULT_PORTS[u.scheme]
+
+
+ALLOWED_PORT = None
 
 
 class SameHostRedirect(urllib.request.HTTPRedirectHandler):
     """Follow redirects only within the site being checked."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if urllib.parse.urlparse(newurl).hostname != ALLOWED_HOST:
+        if not same_site(newurl):
             raise urllib.error.HTTPError(newurl, code, "redirect to another site not followed", headers, fp)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -50,7 +68,7 @@ OPENER = urllib.request.build_opener(SameHostRedirect)
 
 
 def fetch(url):
-    if urllib.parse.urlparse(url).hostname != ALLOWED_HOST:
+    if not same_site(url):
         return None, None, "not fetched: different site"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -78,8 +96,8 @@ def main():
         sys.stderr.write("Give a full web address such as https://www.example.co.uk\n")
         sys.exit(2)
     host = parsed.hostname
-    global ALLOWED_HOST
-    ALLOWED_HOST = host
+    global ALLOWED_HOST, ALLOWED_SCHEME, ALLOWED_PORT
+    ALLOWED_HOST, ALLOWED_SCHEME, ALLOWED_PORT = host, parsed.scheme, parsed.port
     origin = f"{parsed.scheme}://{parsed.netloc}"
 
     findings, seen, notes, checked = [], set(), [], []
@@ -96,7 +114,7 @@ def main():
     scripts = []
     for s in srcs:
         u = urllib.parse.urljoin(base, s)
-        if urllib.parse.urlparse(u).hostname == host and u not in scripts:
+        if same_site(u) and u not in scripts:
             scripts.append(u)
     skipped_external = len({urllib.parse.urlparse(urllib.parse.urljoin(base, s)).hostname for s in srcs} - {host})
     for u in scripts[:MAX_SCRIPTS]:
