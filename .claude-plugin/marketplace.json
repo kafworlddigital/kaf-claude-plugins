@@ -9,17 +9,17 @@
     {
       "name": "deck-to-phone-trainer",
       "source": "./plugins/deck-to-phone-trainer",
-      "description": "Turns a slide deck or document (pptx, pdf, docx, md) into a 5-minute phone lesson plus flashcards and a quiz."
+      "description": "Turns a deck or document (pptx, pdf, docx or md) into a five-minute lesson you can read on your phone, with flashcards and a short quiz."
     },
     {
       "name": "how-they-buy",
       "source": "./plugins/how-they-buy",
-      "description": "Researches how a target company buys, using public web sources only, and writes a one-page brief with sources."
+      "description": "A one-page brief on how a company or public body buys: who signs off, the budget cycle, the buying route, recent technology purchases, likely objections and the best way in. Public web sources only, every fact linked to its source, and gaps clearly marked."
     },
     {
       "name": "small-business-ai-security-check",
       "source": "./plugins/small-business-ai-security-check",
-      "description": "A guided check of a small business's own AI use: leaked keys, chatbot prompt injection, data sharing and app access rules."
+      "description": "A guided checklist and local scanner for your own business's AI use: leaked keys, chatbot prompt-injection risks, data sharing and app or database access rules. Gives a plain-English report and fix list, and won't check anything you don't own."
     }
   ]
 }

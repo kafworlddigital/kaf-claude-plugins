@@ -4,9 +4,9 @@ Three plugins for Claude Code from KAF World Digital Ltd, a software and AI stud
 
 | Plugin | What it does |
 | --- | --- |
-| [deck-to-phone-trainer](plugins/deck-to-phone-trainer) | Turns a slide deck or document into a 5-minute lesson you can read on your phone, plus flashcards and a short quiz. |
-| [how-they-buy](plugins/how-they-buy) | Researches how a company or public body buys, from public web pages only, and writes a one-page brief with sources. |
-| [small-business-ai-security-check](plugins/small-business-ai-security-check) | Checks your own AI set-up for leaked keys, chatbot risks, data sharing and open database rules, then gives you a plain-English fix list. |
+| [deck-to-phone-trainer](plugins/deck-to-phone-trainer) | Turns a deck or document (pptx, pdf, docx or md) into a five-minute lesson you can read on your phone, with flashcards and a short quiz. |
+| [how-they-buy](plugins/how-they-buy) | A one-page brief on how a company or public body buys: who signs off, the budget cycle, the buying route, recent technology purchases, likely objections and the best way in. Public web sources only, every fact linked to its source, and gaps clearly marked. |
+| [small-business-ai-security-check](plugins/small-business-ai-security-check) | A guided checklist and local scanner for your own business's AI use: leaked keys, chatbot prompt-injection risks, data sharing and app or database access rules. Gives a plain-English report and fix list, and won't check anything you don't own. |
 
 ## Install
 
