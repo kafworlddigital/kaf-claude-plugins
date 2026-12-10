@@ -7,7 +7,7 @@ Give it a slide deck or document. It gives you back:
 - a 5-question quiz with the answers explained,
 - one web page with all three that works on a phone without an internet connection (send it to yourself by email or AirDrop).
 
-It works with PowerPoint (.pptx), PDF, Word (.docx), Markdown (.md) and plain text files. It uses speaker notes too, which is often where the real explanation sits.
+It works best with PDF, Markdown (.md) and plain text files. PowerPoint (.pptx) and Word (.docx) files work too: Claude asks your permission to unpack the file, or asks you for a PDF copy. It uses speaker notes too, which is often where the real explanation sits.
 
 Everything comes from your file. It does not add facts that are not in it, and it tells you if the file has little readable text (for example a deck made of pictures).
 
@@ -39,9 +39,8 @@ You get three files next to the original:
 
 ## What it needs
 
-- Claude Code
-- Python 3 (already on most Macs and Linux machines). No extra packages for .pptx, .docx or .md.
-- For PDFs: the `pypdf` Python package or the `pdftotext` command. If neither is installed, Claude reads the PDF directly instead.
+- Claude Code. Nothing else to install: the plugin is instructions only, with no scripts.
+- Claude asks your permission before it writes the three files.
 
 Older `.ppt` and `.doc` files are not supported. Save them as `.pptx` or `.docx` first.
 
@@ -51,10 +50,10 @@ Your file is read on your computer and sent to Claude as part of your normal Cla
 
 ## Tests
 
-The `evals/` folder has three test cases: an illustrative deck with speaker notes (a made-up coffee-shop loyalty scheme), a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them from this folder:
+Three test cases live in [`evals/deck-to-phone-trainer`](../../evals/deck-to-phone-trainer) at the top of this repository: an illustrative deck with speaker notes (a made-up coffee-shop loyalty scheme), a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them, copy that folder into this plugin as `evals/`, then:
 
 ```
-claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)"
+claude plugin eval . --scaffold --allow-tools Write
 ```
 
 ## Licence

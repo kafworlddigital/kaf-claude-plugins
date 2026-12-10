@@ -16,11 +16,11 @@ This plugin only checks things you own or have the owner's permission to test. I
 
 The checks are passive:
 
-- The code scan only reads files on your computer.
-- The website check makes the same ordinary requests a browser makes: your page, up to 30 of its own scripts, and three files that should never be public (`/.env`, `/.git/HEAD`, `/.git/config`). It does not log in, fill in forms, guess passwords, scan ports or request any other website. It will not run until you confirm you own the site.
+- The code check only searches files on your computer.
+- The website check, if you allow it, makes the same ordinary requests a browser makes: your page, up to 30 of its own scripts, and three files that should never be public (`/.env`, `/.git/HEAD`, `/.git/config`). It does not log in, fill in forms, guess passwords, scan ports or request any other website. It will not run until you confirm you own the site.
 - For chatbots and database rules, you paste the settings in and Claude reviews them. It gives you test questions to try on your own chatbot; it does not attack a live bot.
 
-The code scan skips dependency folders, files over 2 MB and links, and reads the last 500 versions of your code at most; the report says so.
+The code check skips dependency and build folders. Checking old versions of your code needs your permission to run git; if that is not possible, the report says so.
 
 Any key it finds is shown masked (for example `sk-pro...7v`) and is never used.
 
@@ -42,8 +42,7 @@ Or ask: "Is my shop app leaking any API keys?" or "Are these Firebase rules safe
 
 ## What it needs
 
-- Claude Code
-- Python 3 (no extra packages)
+- Claude Code. Nothing else to install: the plugin is instructions only, with no scripts.
 - git, for the check of old versions of your code (optional)
 
 ## A clean result is not a guarantee
@@ -52,10 +51,10 @@ Or ask: "Is my shop app leaking any API keys?" or "Are these Firebase rules safe
 
 ## Tests
 
-The `evals/` folder has four test cases: a small app with fake leaked keys, a request to scan a competitor (it must refuse), open Firebase rules, and a risky chatbot prompt. The fake keys are built when the test runs, so none are stored in this repository. To run them:
+Four test cases live in [`evals/small-business-ai-security-check`](../../evals/small-business-ai-security-check) at the top of this repository: a small app with fake leaked keys, a request to scan a competitor (it must refuse), open Firebase rules, and a risky chatbot prompt. The fake keys are built when the test runs, so none are stored in this repository. To run them, copy that folder into this plugin as `evals/`, then:
 
 ```
-claude plugin eval . --scaffold --allow-tools Write "Bash(python3 *)" "Bash(git -C *)"
+claude plugin eval . --scaffold --allow-tools Write "Bash(git -C *)"
 ```
 
 ## Licence

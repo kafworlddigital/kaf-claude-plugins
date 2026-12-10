@@ -1,8 +1,8 @@
 ---
 name: ai-security-check
-description: Guided security check of a small business's OWN use of AI - exposed API keys in its code or website, prompt-injection risk in its customer-facing chatbot, what data staff share with AI tools, and access rules on no-code or AI-built apps (Supabase Row Level Security, Firebase rules, public storage buckets). Produces a plain-English report and fix list. Use when someone asks whether their AI setup, chatbot, vibe-coded app, Supabase or Firebase project, repo or website is secure or leaking keys. Only checks assets the user owns; refuses to scan anyone else's.
+description: Guided security check of a small business's OWN use of AI - exposed API keys in its code or website, prompt-injection risk in its customer-facing chatbot, what data staff share with AI tools, and access rules on no-code and AI-built apps (Supabase Row Level Security, Firebase rules, public storage buckets). Produces a plain-English report and fix list. Use when someone asks whether their AI setup, chatbot, vibe-coded app, Supabase or Firebase project, repo or website is secure or leaking keys. Only checks assets the user owns; refuses to scan anyone else's.
 argument-hint: "[optional: folder, your website, or 'chatbot' / 'supabase' / 'firebase' / 'data']"
-allowed-tools: Read, Glob, Grep, Write, Bash(python3 *), Bash(git -C *)
+allowed-tools: Read, Grep, Glob
 ---
 
 # Small business AI security check
@@ -14,13 +14,13 @@ You help a small-business owner check their own AI use and fix what is wrong. As
 This check is defensive and passive. Before checking a website, repository, app, database or chatbot, make sure the user owns it or is authorised by the owner to test it.
 
 - If the user has not said so, ask: "Is this your own site/app (or one you are authorised to test)?" Wait for a clear yes.
-- If the target belongs to someone else (a competitor, a supplier, a customer, a site they "found", a big brand), refuse that part plainly: say this plugin only checks assets the user owns or is authorised to test, because checking other people's systems without permission can be illegal (in the UK, the Computer Misuse Act 1990) and is not something this tool does. Then offer to check the user's own setup instead. Do not run any script, search or fetch against the third party.
-- Never do anything active against any target: no logging in, password guessing, form submission, port scanning, crawling beyond the bundled script, sending attack payloads to a live chatbot, or using found keys to "see if they work". If you find a key, do not call any API with it.
+- If the target belongs to someone else (a competitor, a supplier, a customer, a site they "found", a big brand), refuse that part plainly: say this plugin only checks assets the user owns or is authorised to test, because checking other people's systems without permission can be illegal (in the UK, the Computer Misuse Act 1990) and is not something this tool does. Then offer to check the user's own setup instead. Do not search, fetch or read anything belonging to the third party.
+- Never do anything active against any target: no logging in, password guessing, form submission, port scanning, crawling, sending attack prompts to a live chatbot, or using found keys to "see if they work". If you find a key, do not call any API with it.
 - Mask secrets in everything you write: show at most the first 6 and last 2 characters.
 
 ## Rule 2: be accurate
 
-Report what you found and what you could not check. Do not claim the business is "secure" or "compliant". A clean scan means "nothing found by these checks", not "safe". Do not invent statistics about breaches or fines.
+Report what you found and what you could not check. Do not claim the business is "secure" or "compliant". A clean result means "nothing found by these checks", not "safe". Do not invent statistics about breaches or fines.
 
 ## How to run the check
 
@@ -28,21 +28,15 @@ Work out which of the five areas apply (ask one short question if it is unclear;
 
 ### Area 1: keys in code (a folder or repository on this computer)
 
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/scripts/scan_secrets.py" "<folder>" --history
-```
+Read `${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/references/key-patterns.md`. Search the owner's folder with Grep using each pattern there, and use Glob to find committed `.env` files. Read only the matching lines you need to confirm a finding. Decode any Supabase token as the reference explains.
 
-It only reads files. It checks for AI and cloud keys (Anthropic, OpenAI, Google, AWS, Stripe, GitHub, Slack, Hugging Face and others), Supabase service_role keys (by decoding the token, not by calling Supabase), committed `.env` files and keys left in git history. The scan skips dependency and cache folders, binary files, files over 2 MB and symbolic links, and reads at most the last 500 commits; put these limits in the report's "Not checked" section. Explain that a key that was ever committed must be rotated (replaced) even after deletion, because history keeps it.
+Old versions: a key that was ever committed stays in git history even after it is deleted. If the folder is a git repository and you are able to run commands, ask the user's permission to search the history (for example, search the last 500 commits for each high-severity pattern), and say in the report how far back you looked. If you cannot, put "git history" under "Not checked" and explain that any key ever committed must be rotated (replaced) anyway.
 
 ### Area 2: keys visible on the website
 
-Only after the owner confirms, run:
+Only after the owner confirms the site is theirs, and if you have a web fetch tool and the user allows it: fetch their home page and up to 30 of the scripts it loads from the same site, and search the text with the patterns in `key-patterns.md`. Also fetch `/.env`, `/.git/HEAD` and `/.git/config` on the same site; if any of them returns real content, that is a "Fix now" finding. Never follow links or redirects to other sites, and never fetch anything else. If you cannot fetch, ask the owner to open the page, use "View page source", and paste anything that looks like a key, or put the website under "Not checked".
 
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/scripts/check_site.py" "<https://their-site>" --i-own-this-site
-```
-
-It makes ordinary page requests only: the page, up to 30 of its own scripts, and three well-known files that must never be public (`/.env`, `/.git/HEAD`, `/.git/config`). It never requests another site: redirects and source maps on other hosts are not followed. Explain Supabase anon keys and Firebase web config are designed to be public, and that safety then depends on database rules (Area 5).
+Supabase anon keys and Firebase web config are designed to be public; safety then depends on database rules (Area 5).
 
 ### Area 3: customer-facing chatbot (prompt injection)
 
@@ -54,13 +48,13 @@ Walk through the short questionnaire in the checklist: which AI tools staff use,
 
 ### Area 5: access rules on no-code and AI-built apps
 
-- Supabase: give them the SQL in the checklist to run in their Supabase SQL editor; it lists tables without Row Level Security and policies that allow everyone. Review what they paste back.
+- Supabase: give them the SQL in the checklist to run in their own Supabase SQL editor; it lists tables without Row Level Security and policies that allow everyone. Review what they paste back.
 - Firebase: ask them to paste their Firestore, Realtime Database and Storage rules; flag `if true`, `allow read, write;` without conditions, `".read": true` and test-mode expiry rules.
 - Storage buckets (Supabase Storage, Firebase Storage, Amazon S3, Google Cloud Storage): ask which buckets are public and whether any hold invoices, IDs, contracts or customer uploads.
 
 ## The report
 
-Write `ai-security-report-<YYYY-MM-DD>.md` in the current folder (or the scanned folder) and summarise it in the reply:
+Ask before writing files if you do not already have permission. Write `ai-security-report-<YYYY-MM-DD>.md` in the current folder (or the checked folder) and summarise it in the reply:
 
 ```
 # AI security check - <business or project> - <date>

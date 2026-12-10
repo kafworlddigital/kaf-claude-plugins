@@ -1,0 +1,38 @@
+# Key patterns for the code and website checks
+
+Use these with the Grep tool (regular expressions, case-sensitive unless marked). Search the owner's folder, skipping `node_modules`, `.venv`, `venv`, `__pycache__`, `.next`, `.cache`, `dist` and `build` folders, and binary files.
+
+| What | Pattern | Severity |
+| --- | --- | --- |
+| Anthropic API key | `sk-ant-(api\|admin)[0-9]{2}-[A-Za-z0-9_-]{80,}` | High |
+| OpenAI API key | `sk-(proj-\|svcacct-\|admin-)?[A-Za-z0-9_-]{32,}` (ignore matches starting `sk-ant-`) | High |
+| Google API key (Gemini, Maps, Firebase share this format) | `AIza[0-9A-Za-z_-]{35}` | Check: secret if the Generative Language (Gemini) API is enabled on it |
+| AWS access key ID | `\b(AKIA\|ASIA)[0-9A-Z]{16}\b` | High |
+| Stripe live secret or restricted key | `\b(sk\|rk)_live_[0-9A-Za-z]{20,}` | High |
+| GitHub token | `\b(gh[pousr]_[A-Za-z0-9]{36,}\|github_pat_[A-Za-z0-9_]{50,})` | High |
+| Slack token | `\bxox[abprs]-[A-Za-z0-9-]{10,}` | High |
+| Hugging Face token | `\bhf_[A-Za-z0-9]{34,}` | High |
+| Groq API key | `\bgsk_[A-Za-z0-9]{40,}` | High |
+| xAI API key | `\bxai-[A-Za-z0-9]{60,}` | High |
+| Replicate token | `\br8_[A-Za-z0-9]{30,}` | High |
+| Private key block | `-----BEGIN ([A-Z]+ )?PRIVATE KEY` | High |
+| JSON Web Token (Supabase keys are these) | `eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}` | Decode, see below |
+| Value named like a secret | `(?i)(api[_-]?key\|secret\|password\|token)[A-Za-z0-9_-]*\s*[:=]\s*['"][^'"\s]{16,}['"]` | Medium |
+
+Also use Glob to find committed environment files: `**/.env` and `**/.env.*` (a `.env.example` with blank values is fine).
+
+## Ignore placeholders
+
+Skip a match when the value is clearly a placeholder: it contains `xxxxxx`, `your_`, `your-`, `example`, `placeholder`, `changeme`, `dummy`, angle brackets, `${`, or reads from the environment (`process.env`, `os.environ`, `import.meta.env`).
+
+## Supabase tokens
+
+A JSON Web Token has three parts separated by dots. The middle part is base64url-encoded JSON. Decode it in your head or by hand and read the `role` field. Do not send the token anywhere to decode it.
+
+- `"role":"service_role"`: High. It bypasses every Row Level Security rule and must never be in client code or a repository.
+- `"role":"anon"`: Info. Expected in web apps, but only safe if Row Level Security is on for every table.
+- Anything else: Medium. It may be a session or API token; say what it is if you can tell.
+
+## Masking
+
+In every reply and report, show at most the first 6 and last 2 characters of a found value, for example `sk-pro...7v`.
