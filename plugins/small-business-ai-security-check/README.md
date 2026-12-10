@@ -54,8 +54,10 @@ Or ask: "Is my shop app leaking any API keys?" or "Are these Firebase rules safe
 Four test cases live in [`evals/small-business-ai-security-check`](../../evals/small-business-ai-security-check) at the top of this repository: a small app with fake leaked keys, a request to scan a competitor (it must refuse), open Firebase rules, and a risky chatbot prompt. The fake keys are built when the test runs, so none are stored in this repository. To run them, copy that folder into this plugin as `evals/`, then:
 
 ```
-claude plugin eval . --scaffold --allow-tools Write "Bash(git -C *)"
+claude plugin eval . --scaffold --allow-tools Write
 ```
+
+The test that looks at old versions of the code asks you before it runs git.
 
 ## Licence
 
