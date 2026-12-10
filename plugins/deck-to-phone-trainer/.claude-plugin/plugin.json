@@ -15,5 +15,8 @@
     "flashcards",
     "presentations",
     "learning"
-  ]
+  ],
+  "privacyPolicyUrl": "https://github.com/kafworlddigital/kaf-claude-plugins/blob/main/PRIVACY.md",
+  "supportUrl": "https://github.com/kafworlddigital/kaf-claude-plugins/issues",
+  "documentationUrl": "https://github.com/kafworlddigital/kaf-claude-plugins/tree/main/plugins/deck-to-phone-trainer#readme"
 }
