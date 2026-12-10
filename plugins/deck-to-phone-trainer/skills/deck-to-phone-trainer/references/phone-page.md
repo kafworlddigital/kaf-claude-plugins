@@ -5,7 +5,7 @@ Write `<name>-phone.html` as an exact copy of the template below, with one chang
 Rules for the JSON you paste in:
 
 - It must be valid JSON on its own (double quotes, no trailing commas).
-- Replace every `</` inside it with `<\/` so the page's data block cannot end early.
+- Replace every `</` inside it with `<\/`, and every `<!--` with `<\!--`, so the page's data block cannot end early.
 - Change nothing else in the template. The page builds the lesson, cards and quiz from the JSON and escapes all text, so do not add HTML to the JSON.
 
 After writing the file, read it back and check that the JSON between the `<script id="data" ...>` tags is complete.

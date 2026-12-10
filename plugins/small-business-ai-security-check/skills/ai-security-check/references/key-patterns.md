@@ -5,7 +5,7 @@ Use these with the Grep tool (regular expressions, case-sensitive unless marked)
 | What | Pattern | Severity |
 | --- | --- | --- |
 | Anthropic API key | `sk-ant-(api\|admin)[0-9]{2}-[A-Za-z0-9_-]{80,}` | High |
-| OpenAI API key | `sk-(proj-\|svcacct-\|admin-)?[A-Za-z0-9_-]{32,}` (ignore matches starting `sk-ant-`) | High |
+| OpenAI API key | `\bsk-(proj-\|svcacct-\|admin-)?[A-Za-z0-9_-]{32,}` (ignore matches starting `sk-ant-`) | High |
 | Google API key (Gemini, Maps, Firebase share this format) | `AIza[0-9A-Za-z_-]{35}` | Check: secret if the Generative Language (Gemini) API is enabled on it |
 | AWS access key ID | `\b(AKIA\|ASIA)[0-9A-Z]{16}\b` | High |
 | Stripe live secret or restricted key | `\b(sk\|rk)_live_[0-9A-Za-z]{20,}` | High |

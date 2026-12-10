@@ -53,7 +53,7 @@ Your file is read on your computer and sent to Claude as part of your normal Cla
 Three test cases live in [`evals/deck-to-phone-trainer`](../../evals/deck-to-phone-trainer) at the top of this repository: an illustrative deck with speaker notes (a made-up coffee-shop loyalty scheme), a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them, copy that folder into this plugin as `evals/`, then:
 
 ```
-claude plugin eval . --scaffold --allow-tools Write
+claude plugin eval . --scaffold --allow-tools Write "Bash(unzip *)"
 ```
 
 ## Licence
