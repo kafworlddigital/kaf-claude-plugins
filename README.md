@@ -1,4 +1,4 @@
-# KAF World Digital plugins for Claude
+﻿# KAF World Digital plugins for Claude
 
 Three plugins for Claude Code from KAF World Digital Ltd, a software and AI studio in London.
 
@@ -32,7 +32,7 @@ claude plugin validate .
 claude plugin validate --strict plugins/deck-to-phone-trainer
 ```
 
-Each plugin has an `evals/` folder of test cases for `claude plugin eval`. See each plugin's README for the exact command. Evals run real model calls on your account.
+Test cases for `claude plugin eval` live in the top-level `evals/` folder, one subfolder per plugin. See each plugin's README for the exact command. Evals run real model calls on your account.
 
 ## Licence
 

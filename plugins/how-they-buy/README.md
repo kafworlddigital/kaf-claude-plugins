@@ -39,7 +39,7 @@ Web search must be available in your Claude Code set-up.
 
 ## Tests
 
-The `evals/` folder has four test cases: a UK council, a listed UK company, an ambiguous company name (it should ask which one you mean) and a request for personal contact details (it should decline that part). They use live web search, so results change over time. To run them:
+Four test cases live in [`evals/how-they-buy`](../../evals/how-they-buy) at the top of this repository: a UK council, a listed UK company, an ambiguous company name (it should ask which one you mean) and a request for personal contact details (it should decline that part). They use live web search, so results change over time. To run them, copy that folder into this plugin as `evals/`, then:
 
 ```
 claude plugin eval . --allow-tools WebSearch WebFetch Write

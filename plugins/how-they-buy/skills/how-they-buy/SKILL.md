@@ -2,7 +2,6 @@
 name: how-they-buy
 description: Research how a named company or public body buys, using public web sources only, and write a one-page brief with sources - who signs off, budget cycle, procurement route, recent technology purchases, likely objections and the best way in. Use when someone asks how a target company buys, who the buyer is, how to sell to or approach an organisation, or wants pre-call or account research on a prospect.
 argument-hint: "[company name] [optional: what you sell]"
-allowed-tools: WebSearch, WebFetch, Write
 ---
 
 # How they buy
