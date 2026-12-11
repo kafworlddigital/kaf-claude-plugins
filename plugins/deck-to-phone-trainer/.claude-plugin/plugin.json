@@ -1,7 +1,7 @@
 {
   "name": "deck-to-phone-trainer",
   "displayName": "Deck to Phone Trainer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turns a deck or document (pptx, pdf, docx or md) into a five-minute lesson you can read on your phone, with flashcards and a short quiz.",
   "author": {
     "name": "KAF World Digital Ltd",

@@ -15,7 +15,7 @@ Inputs, from what the user typed after the command or from the conversation:
 
 ## Ground rules
 
-- Every factual statement in the brief needs a source link from this research. Write the link next to the claim as a numbered reference like [1] and list all sources at the end with their URL and the date you accessed them.
+- Every factual statement in the brief needs a source from this research. Put a numbered reference like [1] next to the claim and list all sources at the end with their title, address and the date you accessed them.
 - If you cannot find something, write "Not found in public sources" for that item. Never fill a gap with a guess presented as fact.
 - Clearly label reasoning as **Inference:** when you draw a conclusion from evidence (for example, "Inference: their financial year ends in March, so new budgets are likely set in Q1 of the calendar year"). Keep inferences short and tie each one to a sourced fact.
 - Prefer primary sources: the organisation's own site, annual report, investor pages, regulatory filings, procurement portals and job adverts. Use news and analyst write-ups second. Check dates; flag anything older than 18 months as possibly out of date.
@@ -36,7 +36,7 @@ Run these searches, adapting terms to the country and sector. Do several in para
 5. **Recent technology purchases and partners**: press releases, partner and vendor case studies naming the organisation, contract award notices, job adverts listing their tools, and the organisation's own technology blog.
 6. **Priorities and pressures**: strategy statements in the latest annual report or results, cost-cutting or transformation programmes, regulatory pressure, recent leadership changes.
 
-Stop when you have enough to fill the brief, or after about 15 searches, whichever comes first. Depth beats breadth: read the two or three best sources properly with WebFetch rather than skimming ten.
+Stop when you have enough to fill the brief, or after about 15 searches, whichever comes first. Depth beats breadth: read the two or three best sources in full rather than skimming ten.
 
 ## The brief
 
@@ -75,7 +75,7 @@ Prepared <date> from public sources. Offer considered: <offer or "general B2B su
 <what you could not find; overall confidence: high / medium / low and why>
 
 ## Sources
-[1] <title> - <URL> (accessed <date>)
+[1] <title> - <address> (accessed <date>)
 ```
 
 The door-knock path should be specific and grounded: tie each step to a sourced fact (a framework they use, a partner they work with, a stated priority, an open tender). Do not recommend buying data, scraping, or contacting people through personal channels.

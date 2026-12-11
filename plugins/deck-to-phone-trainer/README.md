@@ -11,10 +11,6 @@ It works best with PDF, Markdown (.md) and plain text files. PowerPoint (.pptx) 
 
 Everything comes from your file. It does not add facts that are not in it, and it tells you if the file has little readable text (for example a deck made of pictures).
 
-## Getting it
-
-Add it from the Claude plugin directory. Other ways to add it are in the top-level README of this repository.
-
 ## How to use it
 
 In Claude Code, in the folder with your file:

@@ -17,16 +17,12 @@ This plugin only checks things you own or have the owner's permission to test. I
 The checks are passive:
 
 - The code check only searches files on your computer.
-- The website check, if you allow it, makes the same ordinary requests a browser makes: your page, up to 30 of its own scripts, and three files that should never be public (the secret settings file and two git files at the top of the site). It does not log in, fill in forms, guess passwords, scan ports or request any other website. It will not run until you confirm you own the site.
+- The website check, if you allow it, makes the same ordinary page loads a browser makes: your page, up to 30 of its own scripts, and three files that should never be public (the secret settings file and two git files at the top of the site). It does not log in, fill in forms, guess passwords, scan ports or request any other website. It will not run until you confirm you own the site.
 - For chatbots and database rules, you paste the settings in and Claude reviews them. It gives you test questions to try on your own chatbot; it does not attack a live bot.
 
-The code check skips dependency and build folders. Checking old versions of your code needs your permission; if that is not possible, the report says so.
+The code check skips dependency and build folders. Checking old versions of your code uses git and needs your permission; if that is not possible, the report says so.
 
-Any key it finds is shown masked (for example `sk-pro...7v`) and is never used.
-
-## Getting it
-
-Add it from the Claude plugin directory. Other ways to add it are in the top-level README of this repository.
+Any key it finds is shown masked (for example `sk-pro****7v`) and is never used.
 
 ## How to use it
 
@@ -39,7 +35,6 @@ Or ask: "Is my shop app leaking any API keys?" or "Are these Firebase rules safe
 ## What it needs
 
 - Claude Code. Nothing else is needed: the plugin is instructions only, with no scripts.
-- git, for the check of old versions of your code (optional)
 
 ## A clean result is not a guarantee
 

@@ -10,11 +10,7 @@ Before you contact a company, it helps to know how it buys. This plugin research
 - **Best way in**: a short, specific plan for the first contact
 - **Gaps and confidence**: what it could not find
 
-Every fact has a numbered link to where it was found. If something is not in public sources, the brief says "Not found in public sources" instead of guessing, and any conclusion it draws is labelled as an inference.
-
-## Getting it
-
-Add it from the Claude plugin directory. Other ways to add it are in the top-level README of this repository.
+Every fact has a numbered reference to where it was found. If something is not in public sources, the brief says "Not found in public sources" instead of guessing, and any conclusion it draws is labelled as an inference.
 
 ## How to use it
 
