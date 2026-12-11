@@ -32,7 +32,20 @@ claude plugin validate .
 claude plugin validate --strict plugins/deck-to-phone-trainer
 ```
 
-Test cases for `claude plugin eval` live in the top-level `evals/` folder, one subfolder per plugin. See each plugin's README for the exact command. Evals run real model calls on your account.
+Test cases for `claude plugin eval` live in the top-level `evals/` folder, one subfolder per plugin. To run one plugin's tests, copy its folder from `evals/` into that plugin as `evals/`, go into the plugin folder, then run:
+
+```
+# how-they-buy (uses live web search, so results change over time)
+claude plugin eval . --allow-tools WebSearch WebFetch Write
+
+# deck-to-phone-trainer
+claude plugin eval . --scaffold --allow-tools Write "Bash(unzip *)"
+
+# small-business-ai-security-check (asks before it runs git)
+claude plugin eval . --scaffold --allow-tools Write
+```
+
+Evals run real model calls on your account.
 
 ## Licence
 

@@ -11,13 +11,9 @@ It works best with PDF, Markdown (.md) and plain text files. PowerPoint (.pptx) 
 
 Everything comes from your file. It does not add facts that are not in it, and it tells you if the file has little readable text (for example a deck made of pictures).
 
-## Install
+## Getting it
 
-```
-claude plugin install deck-to-phone-trainer --marketplace kafworlddigital/kaf-claude-plugins
-```
-
-(Needs Claude Code v2.1.292 or later. On older versions run `claude plugin marketplace add kafworlddigital/kaf-claude-plugins` and then `claude plugin install deck-to-phone-trainer@kaf-world-digital-plugins`.)
+Add it from the Claude plugin directory. Other ways to add it are in the top-level README of this repository.
 
 ## How to use it
 
@@ -39,7 +35,7 @@ You get three files next to the original:
 
 ## What it needs
 
-- Claude Code. Nothing else to install: the plugin is instructions only, with no scripts.
+- Claude Code. Nothing else is needed: the plugin is instructions only, with no scripts.
 - Claude asks your permission before it writes the three files.
 
 Older `.ppt` and `.doc` files are not supported. Save them as `.pptx` or `.docx` first.
@@ -50,11 +46,7 @@ Your file is read on your computer and sent to Claude as part of your normal Cla
 
 ## Tests
 
-Three test cases live in [`evals/deck-to-phone-trainer`](../../evals/deck-to-phone-trainer) at the top of this repository: an illustrative deck with speaker notes (a made-up coffee-shop loyalty scheme), a short Markdown policy, and a deck with no text (to check that it does not make things up). To run them, copy that folder into this plugin as `evals/`, then:
-
-```
-claude plugin eval . --scaffold --allow-tools Write "Bash(unzip *)"
-```
+Three test cases sit in the top-level evals folder of this repository: an illustrative deck with speaker notes (a made-up coffee-shop loyalty scheme), a short Markdown policy, and a deck with no text (to check that it does not make things up). The top-level README says how to run them.
 
 ## Licence
 

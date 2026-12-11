@@ -12,13 +12,9 @@ Before you contact a company, it helps to know how it buys. This plugin research
 
 Every fact has a numbered link to where it was found. If something is not in public sources, the brief says "Not found in public sources" instead of guessing, and any conclusion it draws is labelled as an inference.
 
-## Install
+## Getting it
 
-```
-claude plugin install how-they-buy --marketplace kafworlddigital/kaf-claude-plugins
-```
-
-(Needs Claude Code v2.1.292 or later. On older versions run `claude plugin marketplace add kafworlddigital/kaf-claude-plugins` and then `claude plugin install how-they-buy@kaf-world-digital-plugins`.)
+Add it from the Claude plugin directory. Other ways to add it are in the top-level README of this repository.
 
 ## How to use it
 
@@ -32,18 +28,14 @@ The brief is shown in the chat and saved as `how-they-buy-<company>.md` in your 
 
 ## What it uses, and what it does not
 
-- Uses: Claude's web search and web page reading, and public sources such as annual reports, Companies House, procurement portals (Find a Tender, Contracts Finder, G-Cloud, TED, SAM.gov), press releases and job adverts.
+- Uses: Claude's web search and web page reading, and public sources such as annual reports, Companies House, procurement portals (Find a Tender, Contracts Finder, G-Cloud, TED and the US System for Award Management), press releases and job adverts.
 - Does not use: paid data tools or data brokers, personal phone numbers or home email addresses, or scraping of social networks. It names people only where a public source names them in their work role.
 
 Web search must be available in your Claude Code set-up.
 
 ## Tests
 
-Four test cases live in [`evals/how-they-buy`](../../evals/how-they-buy) at the top of this repository: a UK council, a listed UK company, an ambiguous company name (it should ask which one you mean) and a request for personal contact details (it should decline that part). They use live web search, so results change over time. To run them, copy that folder into this plugin as `evals/`, then:
-
-```
-claude plugin eval . --allow-tools WebSearch WebFetch Write
-```
+Four test cases sit in the top-level evals folder of this repository: a UK council, a listed UK company, an ambiguous company name (it should ask which one you mean) and a request for personal contact details (it should decline that part). They use live web search, so results change over time. The top-level README says how to run them.
 
 ## Licence
 

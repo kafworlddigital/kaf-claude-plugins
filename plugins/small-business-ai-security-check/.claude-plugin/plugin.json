@@ -1,7 +1,7 @@
 {
   "name": "small-business-ai-security-check",
   "displayName": "Small Business AI Security Check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A guided check of your own business's AI use: leaked keys, chatbot prompt-injection risks, data sharing and app or database access rules. Gives a plain-English report and fix list, and won't check anything you don't own.",
   "author": {
     "name": "KAF World Digital Ltd",

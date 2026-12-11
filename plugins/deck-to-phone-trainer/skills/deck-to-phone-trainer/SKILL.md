@@ -2,7 +2,6 @@
 name: deck-to-phone-trainer
 description: Turn a slide deck or document (.pdf, .pptx, .docx, .md or .txt) into a 5-minute lesson that reads well on a phone, plus flashcards and a short quiz, saved as one offline phone page. Use when someone says they need to learn, study, revise or get up to speed on a deck, document, product sheet or playbook, or asks for flashcards or a quiz from a file.
 argument-hint: "[path to deck or document]"
-allowed-tools: Read, Glob
 ---
 
 # Deck to phone trainer
@@ -17,11 +16,11 @@ Everything must come from the source file. Do not add facts, figures, customer n
 
 ## Step 1: find and read the source
 
-- The file path is in `$ARGUMENTS`. If it is empty, use Glob to look in the current folder. If there is exactly one deck or document, use it and say which one you picked; if there are several, list them and ask.
+- The file path is what the user typed after the command, or named in the conversation. If there is none, use Glob to look in the current folder. If there is exactly one deck or document, use it and say which one you picked; if there are several, list them and ask.
 - **PDF, Markdown and text files:** read them with the Read tool. Read shows PDF pages, including slides exported to PDF.
 - **PowerPoint (.pptx) and Word (.docx):** these are zip files of XML, and Read cannot open them directly. Do one of these, in this order:
   1. If the same file exists as a PDF next to it, read the PDF instead.
-  2. If you are able to run commands, ask the user's permission to unzip the file into a temporary folder, then read the text from the XML. For a deck, slide text is in `ppt/slides/slideN.xml` and speaker notes are in `ppt/notesSlides/notesSlideN.xml` (the words sit in `<a:t>` elements). For a Word file, use `word/document.xml` (words in `<w:t>` elements). Delete the temporary folder afterwards.
+  2. If you are able to run commands, ask the user's permission to unpack the file into a temporary folder, then read the text from the XML. For a deck, slide text is in the numbered slide XML files in the slides folder inside the ppt folder, and speaker notes are in the numbered files in the notesSlides folder beside it (the words sit in `<a:t>` elements). For a Word file, use the main document XML file in the word folder (words in `<w:t>` elements). Delete the temporary folder afterwards.
   3. Otherwise ask the user to export the file as PDF and give you that.
 - Slide decks often have speaker notes. Use them; they usually hold the real explanation.
 - If the text is mostly empty (for example a deck made of images or scans), tell the user plainly that the file has little readable text and stop. Do not guess what the pictures say, and do not write any files.
@@ -83,7 +82,7 @@ Ask before writing files if you do not already have permission. Save next to the
   }
   ```
 
-- `<name>-phone.html`: one self-contained phone page (works offline, opens in any phone browser, can be AirDropped or emailed). Read `${CLAUDE_PLUGIN_ROOT}/skills/deck-to-phone-trainer/references/phone-page.md` and follow it exactly: copy the template and replace only the marked placeholder with the same JSON you saved in `<name>-cards.json`.
+- `<name>-phone.html`: one self-contained phone page (works offline, opens in any phone browser, can be AirDropped or emailed). Read `references/phone-page.md` in this skill's folder and follow it exactly. The page carries the same JSON you saved in `<name>-cards.json`.
 
 ## Step 6: reply
 

@@ -2,7 +2,6 @@
 name: ai-security-check
 description: Guided security check of a small business's OWN use of AI - exposed API keys in its code or website, prompt-injection risk in its customer-facing chatbot, what data staff share with AI tools, and access rules on no-code and AI-built apps (Supabase Row Level Security, Firebase rules, public storage buckets). Produces a plain-English report and fix list. Use when someone asks whether their AI setup, chatbot, vibe-coded app, Supabase or Firebase project, repo or website is secure or leaking keys. Only checks assets the user owns; refuses to scan anyone else's.
 argument-hint: "[optional: folder, your website, or 'chatbot' / 'supabase' / 'firebase' / 'data']"
-allowed-tools: Read, Grep, Glob
 ---
 
 # Small business AI security check
@@ -24,17 +23,17 @@ Report what you found and what you could not check. Do not claim the business is
 
 ## How to run the check
 
-Work out which of the five areas apply (ask one short question if it is unclear; `$ARGUMENTS` may name one). Then run the relevant parts. Read `${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/references/checklist.md` for the detailed checks, fixes and copy-paste snippets for each area.
+Work out which of the five areas apply (ask one short question if it is unclear; the user may have named one after the command). Then run the relevant parts. Read `references/checklist.md` in this skill's folder for the detailed checks and fixes for each area.
 
 ### Area 1: keys in code (a folder or repository on this computer)
 
-Read `${CLAUDE_PLUGIN_ROOT}/skills/ai-security-check/references/key-patterns.md`. Search the owner's folder with Grep using each pattern there, and use Glob to find committed `.env` files. Read only the matching lines you need to confirm a finding. Decode any Supabase token as the reference explains.
+Read `references/key-patterns.md` in this skill's folder. Search the owner's folder with Grep using each pattern there, and use Glob to find committed secret settings files (dot-env files, as the reference explains). Read only the matching lines you need to confirm a finding. Decode any Supabase token as the reference explains.
 
 Old versions: a key that was ever committed stays in git history even after it is deleted. If the folder is a git repository and you are able to run commands, ask the user's permission to search the history (for example, search the last 500 commits for each high-severity pattern), and say in the report how far back you looked. If you cannot, put "git history" under "Not checked" and explain that any key ever committed must be rotated (replaced) anyway.
 
 ### Area 2: keys visible on the website
 
-Only after the owner confirms the site is theirs, and if you have a web fetch tool and the user allows it: fetch their home page and up to 30 of the scripts it loads from the same site, and search the text with the patterns in `key-patterns.md`. Also fetch `/.env`, `/.git/HEAD` and `/.git/config` on the same site; if any of them returns real content, that is a "Fix now" finding. Never follow links or redirects to other sites, and never fetch anything else. If you cannot fetch, ask the owner to open the page, use "View page source", and paste anything that looks like a key, or put the website under "Not checked".
+Only after the owner confirms the site is theirs, and if you have a web fetch tool and the user allows it: fetch their home page and up to 30 of the scripts it loads from the same site, and search the text with the patterns in `key-patterns.md`. Also fetch, on the same site only, the dot-env file at the site root and the HEAD and config files inside the dot-git folder at the site root; if any of them returns real content, that is a "Fix now" finding. Never follow links or redirects to other sites, and never fetch anything else. If you cannot fetch, ask the owner to open the page, use "View page source", and paste anything that looks like a key, or put the website under "Not checked".
 
 Supabase anon keys and Firebase web config are designed to be public; safety then depends on database rules (Area 5).
 

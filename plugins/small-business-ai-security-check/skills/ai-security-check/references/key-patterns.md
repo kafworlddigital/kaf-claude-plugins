@@ -1,6 +1,6 @@
 # Key patterns for the code and website checks
 
-Use these with the Grep tool (regular expressions, case-sensitive unless marked). Search the owner's folder, skipping `node_modules`, `.venv`, `venv`, `__pycache__`, `.next`, `.cache`, `dist` and `build` folders, and binary files.
+Use these with the Grep tool (regular expressions, case-sensitive unless marked). Search the owner's folder, skipping third-party dependency folders, Python virtual-environment folders, cache folders, build output folders (often named dist or build) and binary files.
 
 | What | Pattern | Severity |
 | --- | --- | --- |
@@ -19,11 +19,11 @@ Use these with the Grep tool (regular expressions, case-sensitive unless marked)
 | JSON Web Token (Supabase keys are these) | `eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}` | Decode, see below |
 | Value named like a secret | `(?i)(api[_-]?key\|secret\|password\|token)[A-Za-z0-9_-]*\s*[:=]\s*['"][^'"\s]{16,}['"]` | Medium |
 
-Also use Glob to find committed environment files: `**/.env` and `**/.env.*` (a `.env.example` with blank values is fine).
+Also use Glob to find committed secret settings files at any depth: files named dot-env, and dot-env files with a suffix after another dot. An example copy with blank values is fine.
 
 ## Ignore placeholders
 
-Skip a match when the value is clearly a placeholder: it contains `xxxxxx`, `your_`, `your-`, `example`, `placeholder`, `changeme`, `dummy`, angle brackets, `${`, or reads from the environment (`process.env`, `os.environ`, `import.meta.env`).
+Skip a match when the value is clearly a placeholder: it contains `xxxxxx`, `your_`, `your-`, `example`, `placeholder`, `changeme`, `dummy`, angle brackets, a dollar sign followed by a curly brace, or the code reads the value from the environment instead of holding it.
 
 ## Supabase tokens
 

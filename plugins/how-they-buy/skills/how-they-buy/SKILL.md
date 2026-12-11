@@ -8,7 +8,7 @@ argument-hint: "[company name] [optional: what you sell]"
 
 You research one organisation and write a one-page brief on how it buys. You use web search and public pages only. You do not use paid data tools (for example Apollo, ZoomInfo, Lusha, Crunchbase, Clay or LinkedIn Sales Navigator), even if they are connected; say so if the user asks for them.
 
-Inputs, from `$ARGUMENTS` or the conversation:
+Inputs, from what the user typed after the command or from the conversation:
 
 - **Target**: the organisation's name. If the name is shared by several organisations (for example "Mercury" or "Apex"), ask one short question to pin it down (country, website or sector) before searching.
 - **Offer** (optional): what the user sells. If missing, write the brief for a general business-to-business supplier and say so in one line. Do not stop to ask.
@@ -29,8 +29,8 @@ Run these searches, adapting terms to the country and sector. Do several in para
 1. **Who they are**: size, sector, ownership (listed, private equity, family-owned, public sector, charity), headcount, revenue. Sources: company website, annual report, Companies House (UK), SEC EDGAR (US), stock exchange filings.
 2. **Budget cycle**: financial year end. Listed and UK companies state it in the annual report or filings. Public bodies in the UK usually run April to March; check rather than assume.
 3. **Procurement route**:
-   - Public sector UK: Find a Tender (find-tender.service.gov.uk), Contracts Finder, the Digital Marketplace / G-Cloud listings, and Crown Commercial Service frameworks. EU: TED (ted.europa.eu). US federal: SAM.gov.
-   - Private sector: look for a supplier or procurement page ("become a supplier", "supplier code of conduct", "procurement"), named sourcing platforms (Coupa, SAP Ariba, Jaggaer), supplier onboarding rules, payment terms reporting (UK large companies publish payment practices reports on gov.uk).
+   - Public sector UK: Find a Tender, Contracts Finder, the Digital Marketplace / G-Cloud listings, and Crown Commercial Service frameworks. EU: TED (Tenders Electronic Daily). US federal: the System for Award Management (SAM).
+   - Private sector: look for a supplier or procurement page ("become a supplier", "supplier code of conduct", "procurement"), named sourcing platforms (Coupa, SAP Ariba, Jaggaer), supplier onboarding rules, payment terms reporting (UK large companies publish payment practices reports on the UK government's reporting service).
    - Note any frameworks or preferred-supplier lists that would decide whether a newcomer can sell directly or must go through a partner.
 4. **Who buys**: leadership pages and annual reports for the relevant executives (for example Chief Technology Officer, Chief Information Officer, Chief Operating Officer, Procurement Director). Job adverts often show which team owns a budget and which tools they use.
 5. **Recent technology purchases and partners**: press releases, partner and vendor case studies naming the organisation, contract award notices, job adverts listing their tools, and the organisation's own technology blog.
