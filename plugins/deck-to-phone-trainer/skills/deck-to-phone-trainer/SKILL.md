@@ -82,7 +82,7 @@ Ask before writing files if you do not already have permission. Save next to the
   }
   ```
 
-- `<name>-phone.html`: one self-contained phone page (works offline, opens in any phone browser, can be AirDropped or emailed). Read `references/phone-page.md` in this skill's folder and follow it exactly. The page carries the same JSON you saved in `<name>-cards.json`.
+- `<name>-phone.html`: one self-contained phone page (works offline, opens in any phone browser, can be AirDropped or emailed). Read the phone-page file in this skill's references folder and follow it exactly. The page carries the same JSON you saved in `<name>-cards.json`.
 
 ## Step 6: reply
 

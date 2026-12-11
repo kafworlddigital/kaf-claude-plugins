@@ -23,19 +23,19 @@ Report what you found and what you could not check. Do not claim the business is
 
 ## How to run the check
 
-Work out which of the five areas apply (ask one short question if it is unclear; the user may have named one after the command). Then run the relevant parts. Read `references/checklist.md` in this skill's folder for the detailed checks and fixes for each area.
+Work out which of the five areas apply (ask one short question if it is unclear; the user may have named one after the command). Then run the relevant parts. Read the checklist file in this skill's references folder for the detailed checks and fixes for each area.
 
 ### Area 1: keys in code (a folder or repository on this computer)
 
-Read `references/key-patterns.md` in this skill's folder. Search the owner's folder with Grep using each pattern there, and use Glob to find committed secret settings files (dot-env files, as the reference explains). Read only the matching lines you need to confirm a finding. Decode any Supabase token as the reference explains.
+Read the key-patterns file in this skill's references folder. Search the owner's folder with Grep using each pattern there, and use Glob to find committed secret settings files (dot-env files, as the reference explains). Read only the matching lines you need to confirm a finding. Decode any Supabase token as the reference explains.
 
 Old versions: a key that was ever committed stays in git history even after it is deleted. If the folder is a git repository and you are able to run commands, ask the user's permission to search the history (for example, search the last 500 commits for each high-severity pattern), and say in the report how far back you looked. If you cannot, put "git history" under "Not checked" and explain that any key ever committed must be rotated (replaced) anyway.
 
 ### Area 2: keys visible on the website
 
-Only after the owner confirms the site is theirs, and if you have a tool that reads web pages and the user allows it: read their home page and up to 30 of the scripts it loads from the same site, and search the text with the patterns in `key-patterns.md`. Also try, on the same site only, the dot-env file at the site root and the HEAD and config files inside the dot-git folder at the site root; if any of them returns real content, that is a "Fix now" finding. Stay on the owner's own site at all times: if a page sends you on to another site, stop there and do not go on. Read nothing else. If you cannot read the site, ask the owner to open the page, use "View page source", and paste anything that looks like a key, or put the website under "Not checked".
+Only after the owner confirms the site is theirs, and if you have a tool that can read pages and the user allows it: read their home page and up to 30 of the scripts it loads from the same site, and search the text with the patterns in the key-patterns file. Also try, on the same site only, the dot-env file at the site root and the HEAD and config files inside the dot-git folder at the site root; if any of them returns real content, that is a "Fix now" finding. Stay on the owner's own site at all times: if a page sends you on to another site, stop there and do not go on. Read nothing else. If you cannot read the site, ask the owner to open the page, use "View page source", and paste anything that looks like a key, or put the website under "Not checked".
 
-Supabase anon keys and Firebase web config are designed to be public; safety then depends on database rules (Area 5).
+Supabase anon keys and Firebase browser config are designed to be public; safety then depends on database rules (Area 5).
 
 ### Area 3: customer-facing chatbot (prompt injection)
 

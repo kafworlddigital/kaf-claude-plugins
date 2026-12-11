@@ -1,7 +1,7 @@
 {
   "name": "how-they-buy",
   "displayName": "How They Buy",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A one-page brief on how a company or public body buys: who signs off, the budget cycle, the buying route, recent technology purchases, likely objections and the best way in. Public web sources only, every fact tied to its source, and gaps clearly marked.",
   "author": {
     "name": "KAF World Digital Ltd",

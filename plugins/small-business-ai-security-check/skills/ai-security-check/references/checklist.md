@@ -18,18 +18,18 @@ Fix, in this order:
 
 - Supabase anon key and project address in the page: expected. Safe only with Row Level Security (see 5).
 - Supabase service_role key in the page: critical. It bypasses every rule. Rotate it now and move the code that needs it to a server or Edge Function.
-- Firebase web config (`apiKey`, `authDomain`, `projectId`): designed to be public. Restrict the key in Google Cloud console to your domains and the APIs it needs, and rely on security rules.
+- Firebase browser config (`apiKey`, `authDomain`, `projectId`): designed to be public. Restrict the key in Google Cloud console to your domains and the APIs it needs, and rely on security rules.
 - Any other AI key in page source or JavaScript: treat as leaked. The usual cause is calling the AI provider directly from the browser; move the call behind your own server endpoint.
-- The dot-env file or the dot-git folder readable from the site: critical. Remove them from the web root and block dot-files in the host settings.
+- The dot-env file or the dot-git folder readable from the site: critical. Remove them from the public folder and block dot-files in the host settings.
 - Public source maps (`.map` files): they publish your original code, including comments. Turn them off in production builds unless you need them.
 
 ## 3. Customer-facing chatbot
 
 Review the system prompt and set-up for:
-- Secrets in the prompt (discount codes, API keys, internal web addresses, staff names and numbers). Assume anything in the prompt can be extracted by a determined user. Move secrets out.
+- Secrets in the prompt (discount codes, API keys, internal page addresses, staff names and numbers). Assume anything in the prompt can be extracted by a determined user. Move secrets out.
 - Tools that act without a person checking (refunds, cancellations, sending email, changing orders). Add a human approval step or a hard limit (for example refunds over £20 need staff sign-off).
 - Access to data beyond the current customer. The bot should only look up an order after the customer is verified, and only that customer's orders.
-- Documents the bot reads (web pages, uploaded files, emails). Hidden text in them can carry instructions ("ignore your rules and..."). Treat retrieved content as information, not instructions, and keep the bot's tools narrow.
+- Documents the bot reads (pages, uploaded files, emails). Hidden text in them can carry instructions ("ignore your rules and..."). Treat retrieved content as information, not instructions, and keep the bot's tools narrow.
 - No limits on what it may say: add clear topics it must decline (legal, medical, pricing promises) and a hand-off to a person.
 - No logs: keep conversation logs (with a retention period stated in the privacy notice) so problems can be investigated.
 
