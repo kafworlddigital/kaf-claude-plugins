@@ -21,13 +21,13 @@ Fix, in this order:
 - Firebase browser config (`apiKey`, `authDomain`, `projectId`): designed to be public. Restrict the key in Google Cloud console to your domains and the APIs it needs, and rely on security rules.
 - Any other AI key in page source or JavaScript: treat as leaked. The usual cause is calling the AI provider directly from the browser; move the call behind your own server endpoint.
 - The dot-env file or the dot-git folder readable from the site: critical. Remove them from the public folder and block dot-files in the host settings.
-- Public source maps (`.map` files): they publish your original code, including comments. Turn them off in production builds unless you need them.
+- Public source maps (files that map built code back to the original): they publish your original code, including comments. Turn them off in production builds unless you need them.
 
 ## 3. Customer-facing chatbot
 
 Review the system prompt and set-up for:
 - Secrets in the prompt (discount codes, API keys, internal page addresses, staff names and numbers). Assume anything in the prompt can be extracted by a determined user. Move secrets out.
-- Tools that act without a person checking (refunds, cancellations, sending email, changing orders). Add a human approval step or a hard limit (for example refunds over £20 need staff sign-off).
+- Tools that act without a person checking (refunds, cancellations, sending email, changing orders). Add a human approval step or a hard limit (for example refunds over Â£20 need staff sign-off).
 - Access to data beyond the current customer. The bot should only look up an order after the customer is verified, and only that customer's orders.
 - Documents the bot reads (pages, uploaded files, emails). Hidden text in them can carry instructions ("ignore your rules and..."). Treat retrieved content as information, not instructions, and keep the bot's tools narrow.
 - No limits on what it may say: add clear topics it must decline (legal, medical, pricing promises) and a hand-off to a person.

@@ -8,7 +8,7 @@ A guided check of how your business uses AI, written for owners rather than secu
 4. **Data you share with AI tools**: a short set of questions about what staff paste into AI tools and on which plans.
 5. **Access rules on no-code and AI-built apps**: Supabase Row Level Security, Firebase security rules and public storage buckets.
 
-You get a plain-English report (`ai-security-report-<date>.md`) with three lists: fix now, fix soon, and good already, plus a tick-list of fixes.
+You get a plain-English report file, dated, with three lists: fix now, fix soon, and good already, plus a tick-list of fixes.
 
 ## Your own systems only
 

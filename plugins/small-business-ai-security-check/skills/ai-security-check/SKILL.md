@@ -53,7 +53,7 @@ Walk through the short questionnaire in the checklist: which AI tools staff use,
 
 ## The report
 
-Ask before writing files if you do not already have permission. Write `ai-security-report-<YYYY-MM-DD>.md` in the current folder (or the checked folder) and summarise it in the reply:
+Ask before writing files if you do not already have permission. Write a Markdown report file named ai-security-report followed by the date in the current folder (or the checked folder) and summarise it in the reply:
 
 ```
 # AI security check - <business or project> - <date>
