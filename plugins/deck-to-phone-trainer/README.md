@@ -25,8 +25,8 @@ You get three files next to the original:
 
 | File | What it is |
 | --- | --- |
-| `sales-deck-lesson.md` | The lesson, flashcards and quiz as text |
-| `sales-deck-cards.json` | The same cards and quiz as data |
+| The lesson file (Markdown) | The lesson, flashcards and quiz as text |
+| The cards file (data) | The same cards and quiz as data |
 | `sales-deck-phone.html` | The phone page: Lesson, Cards (tap to turn over) and Quiz tabs |
 
 ## What it needs

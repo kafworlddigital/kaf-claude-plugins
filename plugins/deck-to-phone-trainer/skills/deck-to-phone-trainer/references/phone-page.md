@@ -4,7 +4,7 @@ Write `<name>-phone.html` as one self-contained page: all styles and code inline
 
 ## Data
 
-- Put the cards JSON (the same object you saved in `<name>-cards.json`) inside a data block in the page, typed as application/json, with the id "data".
+- Put the cards JSON (the same object you saved in the cards file) inside a data block in the page, typed as application/json, with the id "data".
 - The JSON must be valid on its own (double quotes, no trailing commas).
 - Inside the JSON strings, write every less-than sign as the JSON unicode escape for it (backslash, u, 003c), so the data block cannot end early. The JSON stays valid and the text reads the same.
 - The page builds everything from that JSON when it opens. It treats all text as plain text: escape it before showing it, and never insert the JSON's text as raw HTML. Do not add HTML to the JSON.

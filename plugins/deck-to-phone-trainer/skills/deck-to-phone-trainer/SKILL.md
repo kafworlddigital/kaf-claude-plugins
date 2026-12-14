@@ -69,8 +69,8 @@ Before saving, check your own work: every card and every quiz answer can be trac
 
 Ask before writing files if you do not already have permission. Save next to the source file (or in the current folder if that is not writable), using the source file's base name:
 
-- `<name>-lesson.md`: the lesson, then a `## Flashcards` section (`**Q:** ... / **A:** ...`), then a `## Quiz` section with the answers at the end.
-- `<name>-cards.json`: the cards and quiz in this exact shape (`answer` is the zero-based index of the correct option):
+- The lesson file (Markdown, named after the source, ending in lesson): the lesson, then a `## Flashcards` section (`**Q:** ... / **A:** ...`), then a `## Quiz` section with the answers at the end.
+- The cards file (JSON data, named after the source, ending in cards): the cards and quiz in this exact shape (`answer` is the zero-based index of the correct option):
 
   ```json
   {
@@ -82,7 +82,7 @@ Ask before writing files if you do not already have permission. Save next to the
   }
   ```
 
-- `<name>-phone.html`: one self-contained phone page (works offline, opens in any phone browser, can be AirDropped or emailed). Read the phone-page file in this skill's references folder and follow it exactly. The page carries the same JSON you saved in `<name>-cards.json`.
+- `<name>-phone.html`: one self-contained phone page (works offline, opens in any phone browser, can be AirDropped or emailed). Read the phone-page file in this skill's references folder and follow it exactly. The page carries the same JSON you saved in the cards file.
 
 ## Step 6: reply
 
